@@ -81,18 +81,19 @@
   </style>
 </head>
 <body>
+<body>
   <div class="container">
 
     <div class="header">
       <h1>Cunning Capital</h1>
       <div class="dev-name">DSN Game Servers</div>
-      <p>Privacy Policy — Last updated May 2026</p>
+      <p>Privacy Policy — Last updated October 2026</p>
     </div>
 
     <div class="highlight">
       <p>Your privacy is important to us. This policy explains what information
-      Cunning Capital collects, how it is used, and your rights regarding that
-      information. We keep this simple and honest.</p>
+      Cunning Capital collects, why, who processes it, and how you can delete
+      it. We keep this simple and honest.</p>
     </div>
 
     <h2>1. Who We Are</h2>
@@ -102,79 +103,132 @@
     <a href="mailto:iceyydb@gmail.com">iceyydb@gmail.com</a>.</p>
 
     <h2>2. Information We Collect</h2>
-    <p>Cunning Capital collects minimal data to operate the game. Here is
-    exactly what is collected:</p>
     <ul>
-      <li><strong>Anonymous User ID</strong> — When you launch the game,
-      Firebase Authentication assigns you an anonymous unique identifier.
-      This does not include your name, email, or any personal information.
-      It is used solely to associate your leaderboard score with your
-      account.</li>
-      <li><strong>Net Worth / Leaderboard Score</strong> — Your in-game
-      net worth is submitted to our leaderboard (powered by Firebase
-      Firestore) so you can see your global ranking. This is linked only
-      to your anonymous ID and an optional display name you choose
-      yourself.</li>
-      <li><strong>Display Name</strong> — If you choose to set a display
-      name for the leaderboard, that name is stored on our servers.
-      You are not required to use your real name.</li>
-      <li><strong>Device and Ad Data</strong> — If you view advertisements
-      in the game, Google AdMob may collect device identifiers and
-      ad interaction data in accordance with
-      <a href="https://policies.google.com/privacy" target="_blank">
-      Google's Privacy Policy</a>. This data is used to serve relevant
-      ads and is governed by Google's policies, not ours.</li>
-      <li><strong>Game Progress</strong> — Your game save data (cash,
-      businesses, investments, settings) is stored locally on your device
-      using your device's local storage. This data does not leave your
-      device except as described above.</li>
+      <li><strong>Account ID</strong> — When you first open the game, Firebase
+      Authentication gives your install a random, anonymous account ID. It is
+      stored with your leaderboard entry, your Weekly Growth League entries,
+      your cloud backup and any report you send, so they belong to you.</li>
+      <li><strong>Google Sign-In (optional)</strong> — If you choose to sign in
+      with Google, Firebase Authentication receives your Google account's name,
+      email address and account ID so you can keep your progress across
+      devices. Your Google name is never shown publicly.</li>
+      <li><strong>Game progress and cloud backup</strong> — Your game save
+      (cash, businesses, investments, settings) is stored on your device and a
+      backup copy is stored in Firebase Firestore so you can restore it after a
+      reinstall or on a new device.</li>
+      <li><strong>Public leaderboard</strong> — The username you choose (or an
+      automatic name like "Player#1234" or "Anonymous"), your net worth, your
+      wealth tier, a supporter badge if you bought the Supporter Pack, and your
+      dynasty generation are shown to other players.</li>
+      <li><strong>Weekly Growth League</strong> — While you take part, the same
+      username, your net-worth gain that week, your wealth bracket and your
+      dynasty generation are shown to the other players in your league.</li>
+      <li><strong>Reports</strong> — If you report a player from a leaderboard,
+      we store your account ID, the reported player's account ID and name, and
+      the reason you picked, so we can review it.</li>
+      <li><strong>Analytics</strong> — Firebase Analytics records how the game
+      is used (for example which screens and features are used, game
+      milestones, rewarded ads watched, and what each ad earned and where in
+      the game it was shown), with a random app-instance ID. Once analytics is
+      allowed we also record your purchase status in coarse form — whether you
+      have bought anything (none / once / more than once), whether a VIP
+      subscription is active, lapsed or never taken, and whether ads are
+      removed — to understand which features and offers work. We never receive
+      your payment details.</li>
+      <li><strong>Crash reports</strong> — Firebase Crashlytics sends a report
+      when the app crashes or hits an error it recovers from: the error's stack
+      trace, device model, operating system and app version, a random
+      Crashlytics installation ID, and coarse game context (app version,
+      dynasty generation and a rough net-worth range such as "1M+"). No name,
+      email, username or account ID is included. Crash reports are collected
+      from app start, regardless of your ad and analytics choices, because we
+      need them to keep the game working. Crashlytics keeps crash data for 90
+      days.</li>
+      <li><strong>Remote configuration</strong> — About twice a day the app
+      downloads its game configuration (events, offers, news, feature
+      switches) from Firebase Remote Config, identified by a random Firebase
+      installation ID. You may be placed in a configuration experiment (an A/B
+      test). No personal data is sent and no decision with legal or similarly
+      significant effect is made.</li>
+      <li><strong>Advertising</strong> — Google AdMob shows ads in the game. To
+      do so it collects your device's advertising ID, an approximate location
+      derived from your IP address, and ad interaction data, under
+      <a href="https://policies.google.com/privacy" target="_blank">Google's
+      Privacy Policy</a>.</li>
+      <li><strong>Purchases</strong> — In-app purchases and subscriptions are
+      processed entirely by Google Play. We receive only the purchase record
+      (which product, and whether it is active) so the game can grant it. We
+      never receive or store your payment information.</li>
     </ul>
 
-    <h2>3. Information We Do NOT Collect</h2>
+    <h2>3. Consent for Ads and Analytics</h2>
+    <p>Where the law requires your consent (the EEA, the UK and Switzerland),
+    we ask for it with Google's consent prompt shortly after you start playing
+    — when you open your first business, after about a minute and a half of
+    play, or when you first ask for a rewarded ad — and before any ad is
+    requested or any analytics events are sent. Until you answer, no ads are
+    requested and no analytics events are sent; the game events of those
+    first minutes wait on your device and are sent only if you allow
+    analytics. You can change your choice at any time in
+    <strong>Profile → Settings → Privacy &amp; ad choices</strong>. The game's
+    remote configuration and crash reports (see above) are not part of this
+    choice. Outside those regions, analytics is on and ads may be
+    personalized; you can limit personalized ads in your device's ad
+    settings.</p>
+
+    <h2>4. Information We Do NOT Collect</h2>
     <ul>
-      <li>We do not collect your name, email address, or phone number</li>
-      <li>We do not collect your location</li>
-      <li>We do not collect payment information — all purchases are
-      processed by Apple or Google directly</li>
-      <li>We do not collect contacts, photos, camera, or microphone data</li>
+      <li>We do not collect your phone number, contacts, photos, camera,
+      microphone or precise location</li>
+      <li>We do not collect payment information — Google Play processes all
+      payments</li>
+      <li>We do not publish your Google name or email address</li>
       <li>We do not sell your data to any third party under any circumstances</li>
     </ul>
 
-    <h2>4. How We Use Your Information</h2>
+    <h2>5. How We Use Your Information</h2>
     <ul>
-      <li>To display your rank on the global leaderboard</li>
-      <li>To maintain your anonymous account across devices if you
-      reinstall the game</li>
-      <li>To display advertisements through Google AdMob (if you have
-      not purchased the Remove Ads option)</li>
-      <li>To send local push notifications about in-game events such
-      as upgrade completions and daily rewards — these are generated
-      by your device and do not require any server communication</li>
+      <li>To run the game: your account, cloud backup, purchases, the public
+      leaderboard and the Weekly Growth League</li>
+      <li>To keep the boards fair: checking reports and removing names or
+      players that break the rules</li>
+      <li>To find and fix bugs (crash reports)</li>
+      <li>To understand how the game is played and improve it (analytics and
+      configuration experiments)</li>
+      <li>To show ads through Google AdMob (unless you removed ads)</li>
+      <li>To send local notifications about in-game events (upgrades
+      finished, daily rewards, your weekly league). They are scheduled on your
+      device and you can turn them off in the game's settings or your
+      device's settings.</li>
     </ul>
 
-    <h2>5. Third Party Services</h2>
-    <p>Cunning Capital uses the following third party services. Each has
-    its own privacy policy which governs their data collection:</p>
+    <h2>6. Third Party Services</h2>
+    <p>These Google services process data for us. Each has its own privacy
+    policy:</p>
     <ul>
-      <li><strong>Firebase (Google)</strong> — Anonymous authentication
-      and leaderboard storage.
+      <li><strong>Firebase</strong> (Authentication, Firestore, Analytics,
+      Crashlytics, Remote Config) —
       <a href="https://firebase.google.com/support/privacy" target="_blank">
-      Firebase Privacy Policy</a></li>
-      <li><strong>Google AdMob</strong> — Advertisement serving for users
-      who have not purchased Remove Ads.
+      Firebase Privacy and Security</a></li>
+      <li><strong>Google AdMob</strong> and the
+      <strong>User Messaging Platform</strong> (consent prompt) —
+      <a href="https://policies.google.com/privacy" target="_blank">
+      Google Privacy Policy</a></li>
+      <li><strong>Google Play Billing</strong> and <strong>Google
+      Sign-In</strong> —
       <a href="https://policies.google.com/privacy" target="_blank">
       Google Privacy Policy</a></li>
     </ul>
 
-    <h2>6. In-App Purchases</h2>
-    <p>Cunning Capital offers optional one-time in-app purchases including
-    Remove Ads and Extended Offline Earnings. All payment processing is
-    handled entirely by Apple (App Store) or Google (Google Play). We do
-    not receive or store your payment information. Purchase records are
-    managed by the respective platform and can be restored through the
+    <h2>7. In-App Purchases and Subscriptions</h2>
+    <p>Cunning Capital offers optional in-app purchases (such as Remove Ads,
+    income boosts and the Capital Pass premium track) and an optional
+    auto-renewing VIP subscription, which may start with a free trial. All
+    payments are handled by Google Play. You can cancel a subscription at any
+    time in the Google Play Store app. Purchases can be restored through the
     Restore Purchases option in the game.</p>
 
-    <h2>7. Children's Privacy</h2>
+    <h2>8. Children's Privacy</h2>
     <p>Cunning Capital is not directed at children under the age of 13.
     We do not knowingly collect personal information from children under 13.
     If you believe your child has provided us with personal information
@@ -182,43 +236,45 @@
     <a href="mailto:iceyydb@gmail.com">iceyydb@gmail.com</a> and we will
     delete it promptly.</p>
 
-    <h2>8. Data Retention and Deletion</h2>
-    <p>Your anonymous Firebase account and leaderboard score are retained
-    as long as you play the game. To request deletion of your data:</p>
+    <h2>9. Data Retention and Deletion</h2>
+    <p>Your account, cloud backup, leaderboard entry and league entries are
+    kept while you play, until you delete them.
+    Crash reports are kept for 90 days.</p>
+    <p>You can delete your data at any time:</p>
     <ul>
-      <li>Email us at <a href="mailto:iceyydb@gmail.com">iceyydb@gmail.com</a>
-      with the subject line "Data Deletion Request"</li>
-      <li>We will delete your anonymous account and associated leaderboard
-      data within 30 days</li>
-      <li>Local game save data on your device can be deleted by
-      uninstalling the app</li>
+      <li><strong>In the game:</strong> Profile → Settings → Account &amp; Data
+      → <em>Delete my account &amp; cloud data</em>. This deletes your account,
+      cloud backup, leaderboard entry and league entries.</li>
+      <li><strong>Without the app:</strong> follow the steps on our
+      <a href="delete/">account deletion page</a>.</li>
+      <li>Game data on your device is removed when you uninstall the app.</li>
     </ul>
 
-    <h2>9. Your Rights</h2>
+    <h2>10. Your Rights</h2>
     <p>Depending on your location you may have rights including:</p>
     <ul>
       <li>The right to know what data we hold about you</li>
       <li>The right to request deletion of your data</li>
-      <li>The right to opt out of personalized advertising (available
-      through your device settings under Ad Preferences)</li>
+      <li>The right to withdraw consent for ads and analytics (Profile →
+      Settings → Privacy &amp; ad choices, where available)</li>
+      <li>The right to opt out of personalized advertising (in your device's
+      ad settings)</li>
     </ul>
     <p>To exercise any of these rights contact us at
     <a href="mailto:iceyydb@gmail.com">iceyydb@gmail.com</a>.</p>
 
-    <h2>10. Security</h2>
-    <p>We use Firebase's built-in security infrastructure to protect
-    leaderboard data. Local game data is stored using your device's
-    standard secure storage. While no method of storage is 100% secure
-    we take reasonable measures to protect your information.</p>
+    <h2>11. Security</h2>
+    <p>All data is encrypted in transit. Access to stored data is protected by
+    Firebase security rules: only you can read or change your own account
+    data and cloud backup. While no method of storage is 100% secure we take
+    reasonable measures to protect your information.</p>
 
-    <h2>11. Changes to This Policy</h2>
+    <h2>12. Changes to This Policy</h2>
     <p>We may update this privacy policy from time to time. When we do
-    we will update the date at the top of this page. Continued use of
-    Cunning Capital after any changes constitutes acceptance of the
-    updated policy. For significant changes we will notify users through
-    an in-app notice.</p>
+    we will update the date at the top of this page. For significant changes
+    we will notify players in the game.</p>
 
-    <h2>12. Contact Us</h2>
+    <h2>13. Contact Us</h2>
     <p>If you have any questions, concerns, or requests regarding this
     privacy policy or your data please contact:</p>
     <div class="highlight">
@@ -230,7 +286,7 @@
     <div class="footer">
       <p>© 2026 DSN Game Servers. All rights reserved.</p>
       <p style="margin-top: 8px;">Cunning Capital is available on
-      Google Play and the Apple App Store.</p>
+      Google Play.</p>
     </div>
 
   </div>
