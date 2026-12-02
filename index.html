@@ -81,7 +81,6 @@
   </style>
 </head>
 <body>
-<body>
   <div class="container">
 
     <div class="header">
@@ -107,8 +106,13 @@
       <li><strong>Account ID</strong> — When you first open the game, Firebase
       Authentication gives your install a random, anonymous account ID. It is
       stored with your leaderboard entry, your Weekly Growth League entries,
-      your plaques on the Hall of Fame wall, your cloud backup and any report
-      you send, so they belong to you.</li>
+      your plaques on the Hall of Fame wall, the record of your last published
+      plaque, your cloud backup and any report you send, so they belong to
+      you. It is not shown to other players (an automatic name like
+      "Player#1234" ends with four characters of it), but their games receive
+      it with your leaderboard entry, league entries and plaques so they can
+      hide or report you. A player who hides or reports you keeps it in their
+      game save and its cloud backup, also after you delete your account.</li>
       <li><strong>Google Sign-In (optional)</strong> — If you choose to sign in
       with Google, Firebase Authentication receives your Google account's name,
       email address and account ID so you can keep your progress across
@@ -120,31 +124,45 @@
       <li><strong>Public leaderboard</strong> — The username you choose (or an
       automatic name like "Player#1234" or "Anonymous"), your net worth, your
       wealth tier, a supporter badge if you bought the Supporter Pack, and your
-      dynasty generation are shown to other players.</li>
+      dynasty generation are shown to other players. A red flag shows next to
+      a name we flagged for cheating. Other players' games can also read the
+      rest of your entry: your account ID, the app version, when it was last
+      updated and, for the Rookies board, when your current game started and
+      your scores on its days 1, 3 and 7.</li>
       <li><strong>Weekly Growth League</strong> — While you take part, the same
       username, your net-worth gain that week, your wealth bracket and your
-      dynasty generation are shown to the other players in your league.</li>
+      dynasty generation are shown to the other players in your league. Your
+      league entry also holds your account ID, your net worth at the start of
+      the week and the app version.</li>
       <li><strong>Hall of Fame wall</strong> — When you enter the Hall of Fame,
       your plaque also goes on a wall that every player can see (Hall of Fame
       → All players). A plaque shows a name, the net worth and best net worth
       you retired with, your wealth tier, your dynasty generation, how many
       businesses you owned and the date. The name is the one you typed on the
-      plaque only if you have agreed to the name rules (see section 5) and it
-      follows them (3 to 20 letters, numbers or underscores); otherwise it is
-      your name on the leaderboard, or "Anonymous". Plaques you engraved before
-      the wall existed are added too, under your leaderboard name or
-      "Anonymous", never the name you typed for your own Hall of Fame. Each
-      plaque is stored in Firebase Firestore with your account ID, the time it
-      was engraved and published, and the app version. Your account ID is not
-      shown, but it is sent with the plaque to other players' games so they can
-      hide or report it. No one can edit a plaque from the game. To stop one
-      account flooding the wall, we also keep the time and ID of your last
-      published plaque. The game keeps the plaques it last loaded on your
-      device so it can show the wall offline.</li>
+      plaque only if you have agreed to the name rules (see section 5), we have
+      not renamed your account after a report, and it fits the leaderboard's
+      name format (3 to 20 letters A to Z, numbers or underscores, or the
+      "Player#1234" form) and passes our word filter; otherwise it is your name
+      on the leaderboard (which can be an automatic name like "Player#1234"),
+      or "Anonymous". Plaques you engraved before the wall existed are added
+      too, one at a time, always under your leaderboard name or "Anonymous",
+      whatever name you typed for your own Hall of Fame. Each plaque is stored
+      in Firebase Firestore with your account ID, the time it was engraved and
+      published, and the app version. Your account ID is not shown, but it is
+      sent with the plaque to other players' games so they can hide you or
+      report the plaque. No one can edit a plaque from the game, and other
+      players' games cannot remove yours. Your own game removes your plaques
+      when you delete your account, and when you sign in with a Google account
+      you already used in the game; then the plaques we have not hidden go
+      back up under that account, with their name chosen again as described
+      above. To stop one account flooding the wall, we also keep the time and
+      ID of your last published plaque. The game keeps the plaques it last
+      loaded on your device so it can show the wall offline.</li>
       <li><strong>Reports</strong> — If you report a player from a leaderboard,
       the Weekly Growth League or the Hall of Fame wall, we store your account
-      ID, the reported player's account ID and name, and the reason you picked
-      (for a plaque, which plaque you reported), so we can review it.</li>
+      ID, the reported player's account ID and the name shown for them, where
+      you reported them (a leaderboard, the league, or which plaque on the
+      wall) and when, so we can review it.</li>
       <li><strong>Analytics</strong> — Firebase Analytics records how the game
       is used (for example which screens and features are used, game
       milestones, rewarded ads watched, and what each ad earned and where in
@@ -157,8 +175,11 @@
       <li><strong>Crash reports</strong> — Firebase Crashlytics sends a report
       when the app crashes or hits an error it recovers from: the error's stack
       trace, device model, operating system and app version, a random
-      Crashlytics installation ID, and coarse game context (app version,
-      dynasty generation and a rough net-worth range such as "1M+"). No name,
+      Crashlytics installation ID, and coarse context about the error and the
+      game, for example the app version, dynasty generation, a rough net-worth
+      range such as "1M+", the result of the app's Play Integrity check,
+      whether the game found its save altered or unsigned (with the save's
+      size, never its contents), or which product a failed purchase was for. No name,
       email, username or account ID is included. Crash reports are collected
       from app start, regardless of your ad and analytics choices, because we
       need them to keep the game working. Crashlytics keeps crash data for 90
@@ -209,9 +230,13 @@
     <ul>
       <li>To run the game: your account, cloud backup, purchases, the public
       leaderboard, the Weekly Growth League and the Hall of Fame wall</li>
-      <li>To keep the boards and the wall fair: checking reports, and renaming
-      or hiding names, hiding plaques or removing players that break the name
-      rules</li>
+      <li>To keep the boards and the wall fair and prevent fraud: checking
+      reports; renaming or hiding names, hiding plaques, marking entries or
+      taking players off the leaderboard when they break the name rules or
+      cheat; and checking that saves, purchases and requests come from a
+      genuine, unaltered copy of the game (including with Google Play
+      Integrity), so that scores and plaques from an altered game stay off the
+      boards and the wall</li>
       <li>To find and fix bugs (crash reports)</li>
       <li>To understand how the game is played and improve it (analytics and
       configuration experiments)</li>
@@ -224,10 +249,13 @@
     <p><strong>Name rules.</strong> Names on the leaderboard, in the Weekly
     Growth League and on Hall of Fame plaques must not contain hate,
     harassment, sexual content, impersonation or personal information (yours
-    or anyone else's). You agree to these rules in the game before a name you
-    chose is shown to other players. Any player can hide or report another
-    player from their row or plaque. We review reports and may rename or hide
-    a name, hide a plaque, take a player off the boards, stop an account from
+    or anyone else's). The game asks you to agree to these rules before a
+    name you choose, or a name you type on a plaque, is shown to other
+    players. Usernames chosen in versions of the game from before these rules
+    existed are still shown, on the boards and on plaques, and the same rules
+    apply to them. Any player can hide or report another player from their
+    row or plaque. We review reports and may rename or hide a name, hide a
+    plaque, take a player off the leaderboard, stop an account from
     publishing plaques, or disable the account.</p>
 
     <h2>6. Third Party Services</h2>
@@ -235,7 +263,8 @@
     policy:</p>
     <ul>
       <li><strong>Firebase</strong> (Authentication, Firestore, Analytics,
-      Crashlytics, Remote Config) —
+      Crashlytics, Remote Config, and App Check, which uses Google Play
+      Integrity to check that requests come from the genuine app) —
       <a href="https://firebase.google.com/support/privacy" target="_blank">
       Firebase Privacy and Security</a></li>
       <li><strong>Google AdMob</strong> and the
@@ -267,27 +296,47 @@
 
     <h2>9. Data Retention and Deletion</h2>
     <p>Your account, cloud backup, leaderboard entry, league entries and Hall
-    of Fame plaques are kept while you play, until you delete them. Signing
-    out of Google does not remove your plaques from the wall. A plaque hidden
-    for breaking the name rules is kept, hidden, until the account is deleted,
-    so it cannot be published again.
+    of Fame plaques are kept until you delete them, even if you stop playing
+    or uninstall the game. Signing out of Google does not remove your plaques
+    from the wall. A plaque we hide (for example for breaking the name rules)
+    no longer shows in the game; we also replace its name with "Anonymous"
+    and keep it until the account is deleted, so the game does not publish it
+    again.
     Crash reports are kept for 90 days.</p>
     <p>You can delete your data at any time:</p>
     <ul>
       <li><strong>In the game:</strong> Profile → Settings → Account &amp; Data
-      → <em>Delete my account &amp; cloud data</em>. This deletes your account,
-      cloud backup, leaderboard entry, league entries and your plaques on the
+      → <em>Delete my account &amp; cloud data</em>. This deletes the account
+      the game uses now (and a Google account this phone signed out of), with
+      its cloud backup, leaderboard entry, league entries and plaques on the
       Hall of Fame wall. If a plaque cannot be removed (for example while you
       are offline), your account is not deleted and the game tells you, so you
       can try again. The plaques in your own Hall of Fame stay on your device
       until you uninstall the app.</li>
       <li><strong>Without the app:</strong> follow the steps on our
       <a href="delete/">account deletion page</a>. For plaques on the wall,
-      tell us the name, net worth and date on them.</li>
-      <li>If you delete your account within 10 minutes of publishing a plaque,
-      a small record (your account ID, that time and the plaque's ID) can stay
-      behind. Email us and we will delete it.</li>
-      <li>Game data on your device is removed when you uninstall the app.</li>
+      including any that another account of yours left there, tell us the
+      name, net worth and date on them.</li>
+      <li>Plaques published under another account of yours (for example on
+      another phone, or under an anonymous account the game replaced when you
+      signed in with Google and could not clean up, say on a weak connection)
+      are not reached by in-game deletion. Email us and we will delete
+      them.</li>
+      <li>A small record of the last plaque an account put on the wall (that
+      account's ID, the time and the plaque's ID) can stay behind if the game
+      published a plaque less than 10 minutes before the account was deleted
+      (it also publishes older plaques by itself, about one every 15 minutes),
+      if the connection dropped during the deletion, or if the game replaced an
+      anonymous account of yours when you signed in with Google. Email us and
+      we will delete it.</li>
+      <li>Reports you sent, and reports other players sent about you, are kept
+      until we finish reviewing them, then deleted, even if you delete your
+      account.</li>
+      <li>Other players' games may keep showing a copy of the wall they loaded
+      earlier, including your plaques, until they next load it.</li>
+      <li>Game data on your device is removed when you uninstall the app (if
+      Android backup is on for your phone, Android may restore it when you
+      reinstall the game or set up a new phone).</li>
     </ul>
 
     <h2>10. Your Rights</h2>
@@ -307,8 +356,9 @@
     <p>All data is encrypted in transit. Access to stored data is protected by
     Firebase security rules: only you can read or change your own account
     data and cloud backup. Leaderboard entries, league entries and Hall of Fame
-    plaques are public: other players' games can read them. No one can change a
-    plaque from the game. While no method of storage is 100% secure we take
+    plaques are public: other players' games can read them. No one can edit a
+    plaque from the game, and other players cannot remove yours. While no
+    method of storage is 100% secure we take
     reasonable measures to protect your information.</p>
 
     <h2>12. Changes to This Policy</h2>
